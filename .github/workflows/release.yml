@@ -58,8 +58,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
-          cache: npm
-          cache-dependency-path: extension/package-lock.json
+          # No dependency cache in a job that builds release packages: a cache
+          # entry written by another run must not feed signed artifacts.
+          # (setup-node v4 caches only when `cache:` is set.)
       - name: Install dependencies
         working-directory: extension
         run: npm ci
@@ -233,9 +234,11 @@ jobs:
 
       - name: Resolve manifest-list digest
         id: digest
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.image }}
+          VERSION: ${{ steps.meta.outputs.version }}
         run: |
-          image="${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ matrix.image }}"
-          digest="$(docker buildx imagetools inspect "${image}:${{ steps.meta.outputs.version }}" --format '{{ json .Manifest.Digest }}' | tr -d '\"')"
+          digest="$(docker buildx imagetools inspect "${IMAGE}:${VERSION}" --format '{{ json .Manifest.Digest }}' | tr -d '\"')"
           echo "digest=${digest}" >> "$GITHUB_OUTPUT"
 
       - name: Sign image with cosign
