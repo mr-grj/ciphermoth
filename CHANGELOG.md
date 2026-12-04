@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Security
+
+- Update dependencies with published advisories: Rust `cookie` 0.18.3 (RUSTSEC-2026-0594), `url` 2.5.9 (RUSTSEC-2026-0592) and `curve25519-dalek` 5.1.0 via `x25519-dalek` 3 (RUSTSEC-2026-0620) in the desktop app and its extension link; `react-router` 7.18.7 in the web app (GHSA-2rq8-3rm6-2w8f, GHSA-qhgm-jj2j-75wj); `cross-spawn` 7.1.2 in the web app, browser extension and frontend image tooling (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh); the browser extension's build-only `minimatch` override to 11.0.10 (GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75). Replace the yanked `pin-project-lite` 0.2.17.
+- Move the frontend image to the current `node:24-alpine` (Node 24.23.0).
+- The release workflow no longer restores an npm cache in the job that builds the browser extension packages, and passes the image version to the manifest digest step through the environment instead of expanding it into the shell script.
+
 ## [3.9.5] - 2026-11-20
 
 Release-pipeline correction. v3.9.4 was tagged but never published: its release

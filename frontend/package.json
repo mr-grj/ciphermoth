@@ -16,7 +16,7 @@
     "notistack": "^3.0.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.18.4",
+    "react-router-dom": "^7.18.7",
     "@tauri-apps/api": "2.10.1"
   },
   "scripts": {
